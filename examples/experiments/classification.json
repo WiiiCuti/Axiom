@@ -1,0 +1,125 @@
+{
+  "report_version_id": "REPLACE_WITH_REPORT_VERSION_ID",
+  "gap_id": "REPLACE_WITH_GAP_ID",
+  "hypothesis": "A classifier trained on the numeric feature improves accuracy over the majority baseline.",
+  "method_description": "Learn a decision boundary from labeled training rows and apply it to unseen rows.",
+  "dataset": {
+    "name": "synthetic-sign-example",
+    "version": "1",
+    "provenance": "Synthetic schema example only. One numeric feature x; label is 1 when x > 0. Replace with data relevant to the chosen gap.",
+    "train": [
+      {
+        "sample_id": "train0",
+        "features": [
+          -5
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "train1",
+        "features": [
+          -3
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "train2",
+        "features": [
+          -1
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "train3",
+        "features": [
+          1
+        ],
+        "label": 1
+      },
+      {
+        "sample_id": "train4",
+        "features": [
+          3
+        ],
+        "label": 1
+      },
+      {
+        "sample_id": "train5",
+        "features": [
+          5
+        ],
+        "label": 1
+      }
+    ],
+    "validation": [
+      {
+        "sample_id": "validation0",
+        "features": [
+          -4
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "validation1",
+        "features": [
+          -2
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "validation2",
+        "features": [
+          2
+        ],
+        "label": 1
+      },
+      {
+        "sample_id": "validation3",
+        "features": [
+          4
+        ],
+        "label": 1
+      }
+    ],
+    "test": [
+      {
+        "sample_id": "test0",
+        "features": [
+          -6
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "test1",
+        "features": [
+          -0.5
+        ],
+        "label": 0
+      },
+      {
+        "sample_id": "test2",
+        "features": [
+          0.5
+        ],
+        "label": 1
+      },
+      {
+        "sample_id": "test3",
+        "features": [
+          6
+        ],
+        "label": 1
+      }
+    ]
+  },
+  "seeds": [
+    11,
+    23,
+    37
+  ],
+  "metric": "accuracy",
+  "baseline": "majority_class",
+  "min_improvement": 0.01,
+  "max_rounds": 3,
+  "timeout_seconds": 30
+}

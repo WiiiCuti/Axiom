@@ -1,0 +1,5 @@
+# Pinned for reproducibility. Update only with rebuild + smoke test.
+numpy==2.2.6
+scipy==1.15.3
+scikit-learn==1.7.0
+xgboost-cpu==3.0.2

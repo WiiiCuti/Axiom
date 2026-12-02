@@ -1,0 +1,160 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: axiom
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      # Keep container port 5432; use a project-specific host port to avoid collisions.
+      - "${POSTGRES_HOST_PORT:-15432}:5432"
+    volumes:
+      - ./data/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U postgres -d axiom" ]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  # G1.1 — periodic pg_dump backups to ./backups on the host (default: daily).
+  # Restore path: scripts/restore_database.sh <backups/axiom-*.sql.gz>.
+  db-backup:
+    image: postgres:16-alpine
+    env_file:
+      - .env
+    environment:
+      PGPASSWORD: postgres
+      BACKUP_INTERVAL_SECONDS: ${BACKUP_INTERVAL_SECONDS:-86400}
+      KEEP_BACKUPS: ${KEEP_BACKUPS:-7}
+    volumes:
+      - ./scripts:/scripts:ro
+      - ./backups:/backups
+    depends_on:
+      postgres:
+        condition: service_healthy
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        set -eu
+        echo "db-backup loop started (interval=$${BACKUP_INTERVAL_SECONDS}s keep=$${KEEP_BACKUPS})"
+        while true; do
+          STAMP="$$(date -u +%Y%m%d-%H%M%S)"
+          OUT="/backups/axiom-$${STAMP}.sql.gz"
+          if pg_dump -h postgres -U postgres -d axiom | gzip > "$${OUT}.tmp"; then
+            mv "$${OUT}.tmp" "$${OUT}"
+            echo "backup written: $${OUT}"
+            ls -1t /backups/axiom-*.sql.gz | tail -n +$$((KEEP_BACKUPS + 1)) | xargs -r rm --
+          else
+            rm -f "$${OUT}.tmp"
+            echo "backup failed this cycle; keeping previous dumps"
+          fi
+          sleep "$${BACKUP_INTERVAL_SECONDS}"
+        done
+    restart: unless-stopped
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${BACKEND_HOST_PORT:-18000}:8000"
+    command:
+      - /bin/sh
+      - -c
+      - uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/src --reload-dir /app/alembic 2>&1 | tee -a /logs/backend.log
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/axiom
+      PRODUCT_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/axiom
+      WORKER_MODE: external
+      RUNTIME_ROLE: api
+      REDIS_ENABLED: "true"
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_ENABLED: ${QDRANT_ENABLED:-true}
+      QDRANT_URL: http://qdrant:6333
+      OTEL_EXPORTER_OTLP_TIMEOUT: "30"
+      OTEL_EXPORTER_OTLP_TRACES_TIMEOUT: "30"
+      CRITIC_MIN_VERIFIED_GAPS: "1"
+      BUDGET_MAX_REMEDY_ROUNDS: "50"
+      BUDGET_MAX_WALL_CLOCK_SECONDS: "14400"
+      BUDGET_PER_RUN_USD: "1.0"
+      LLM_PRICE_TABLE: "gemini-3.1-flash-lite:0.075:0.30,gemini-2.5-flash:0.15:0.60"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - ./:/app
+      - ./logs:/logs
+    restart: unless-stopped
+    healthcheck:
+      test: [ "CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["python", "-m", "src.worker_main"]
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@postgres:5432/axiom
+      PRODUCT_DATABASE_URL: postgresql://postgres:postgres@postgres:5432/axiom
+      WORKER_MODE: external
+      RUNTIME_ROLE: worker
+      REDIS_ENABLED: "true"
+      REDIS_URL: redis://redis:6379/0
+      QDRANT_ENABLED: ${QDRANT_ENABLED:-true}
+      QDRANT_URL: http://qdrant:6333
+      OTEL_EXPORTER_OTLP_TIMEOUT: "30"
+      OTEL_EXPORTER_OTLP_TRACES_TIMEOUT: "30"
+      CRITIC_MIN_VERIFIED_GAPS: "1"
+      BUDGET_MAX_REMEDY_ROUNDS: "50"
+      BUDGET_MAX_WALL_CLOCK_SECONDS: "14400"
+      BUDGET_PER_RUN_USD: "1.0"
+      LLM_PRICE_TABLE: "gemini-3.1-flash-lite:0.075:0.30,gemini-2.5-flash:0.15:0.60"
+    dns:
+      - 8.8.8.8
+      - 1.1.1.1
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test:
+        ["CMD", "python", "-c", "import redis; from src.config import get_settings; assert redis.Redis.from_url(get_settings().redis_url).ping()"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    depends_on:
+      postgres:
+        condition: service_healthy
+      qdrant:
+        condition: service_started
+      redis:
+        condition: service_started
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:${REDIS_HOST_PORT:-6379}:6379"
+    volumes:
+      - ./data/redis:/data
+    restart: unless-stopped
+  qdrant:
+    image: qdrant/qdrant:v1.16.2
+    ports:
+      - "${QDRANT_HOST_PORT:-16333}:6333"
+    volumes:
+      - ./data/qdrant:/qdrant/storage
+    restart: unless-stopped

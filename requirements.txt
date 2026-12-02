@@ -1,0 +1,49 @@
+# Core
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+python-dotenv>=1.0.0
+alembic>=1.13.0
+
+# AI / LangChain
+langchain>=0.3.0
+langchain-openai>=0.3.0
+langchain-google-genai>=1.0.8
+langgraph>=0.2.0
+langgraph-checkpoint-postgres>=2.0.0
+langfuse>=3.0.0
+qdrant-client[fastembed]>=1.14.2,<1.18
+
+# Product database and identity
+psycopg[binary]>=3.2.0
+psycopg-pool>=3.2.0
+SQLAlchemy>=2.0.0
+PyJWT[crypto]>=2.10.0
+svix>=1.70.0
+
+# Host-side deterministic dataset preparation and train-only analysis.
+# Not pinned to the sandbox versions: the host interpreter may be newer (e.g. Python 3.14,
+# numpy 2.5); the sandbox image keeps its own pins in docker/ml-sandbox/requirements.txt.
+numpy>=2.0
+pandas>=2.2
+scipy>=1.15
+scikit-learn>=1.7,<1.8
+threadpoolctl>=3.5
+
+# Dev tools
+ruff>=0.8.0
+pytest>=8.0.0
+pytest-cov>=6.0.0
+pytest-asyncio>=0.24.0
+httpx>=0.28.0
+pypdf>=4.2.0
+# paper_ingestion._convert_pdf_to_markdown turns an accepted OA PDF into text.
+# Chosen over MarkItDown/pypdf/pdfplumber by measurement on real papers: 0.36% of
+# words glued together versus MarkItDown's 6.74%, 22% more text, ~24x faster.
+# Glued words can never satisfy exact-quote grounding, so their evidence is lost.
+# NOTE: PyMuPDF is AGPL-3.0 or an Artifex commercial licence — revisit if this
+# service is distributed to third parties without releasing source.
+pymupdf>=1.24
+redis>=5.2.0
+uvloop>=0.21.0; platform_system != "Windows"

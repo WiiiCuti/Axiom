@@ -1,0 +1,289 @@
+[
+  {
+    "paper_id": "W2750387120",
+    "title": "OpenML Benchmarking Suites and the OpenML100.",
+    "authors": [
+      "Bernd Bischl",
+      "Giuseppe Casalicchio",
+      "Matthias Feurer",
+      "Frank Hutter",
+      "Michel Lang",
+      "Rafael Gomes Mantovani",
+      "Jan N. van Rijn",
+      "Joaquin Vanschoren"
+    ],
+    "year": 2017,
+    "doi": null,
+    "url": "https://arxiv.org/pdf/1708.03731.pdf",
+    "abstract": "We advocate the use of curated, comprehensive benchmark suites of machine learning datasets, backed by standardized OpenML-based interfaces and complementary software toolkits written in Python, Java and R. Major distinguishing features of OpenML benchmark suites are (a) ease of use through standardized data formats, APIs, and existing client libraries; (b) machine-readable meta-information regarding the contents of the suite; and (c) online sharing of results, enabling large scale comparisons. As a first such suite, we propose the OpenML100, a machine learning benchmark suite of 100~classification datasets carefully curated from the thousands of datasets available on OpenML.org.",
+    "abstract_length": 688,
+    "provisional_label": "direct",
+    "label_rationale": "OpenML-CC18 benchmark suite explicitly incorporating dataset ID 1489 (Phoneme)",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4302009014",
+    "title": "TabPFN: A Transformer That Solves Small Tabular Classification Problems in a Second",
+    "authors": [
+      "Noah Hollmann",
+      "Samuel M\u00fcller",
+      "Katharina Eggensperger",
+      "Frank Hutter"
+    ],
+    "year": 2022,
+    "doi": "10.48550/arxiv.2207.01848",
+    "url": "https://doi.org/10.48550/arxiv.2207.01848",
+    "abstract": "We present TabPFN, a trained Transformer that can do supervised classification for small tabular datasets in less than a second, needs no hyperparameter tuning and is competitive with state-of-the-art classification methods. TabPFN performs in-context learning (ICL), it learns to make predictions using sequences of labeled examples (x, f(x)) given in the input, without requiring further parameter updates. TabPFN is fully entailed in the weights of our network, which accepts training and test samples as a set-valued input and yields predictions for the entire test set in a single forward pass. TabPFN is a Prior-Data Fitted Network (PFN) and is trained offline once, to approximate Bayesian inference on synthetic datasets drawn from our prior. This prior incorporates ideas from causal reasoning: It entails a large space of structural causal models with a preference for simple structures. On the 18 datasets in the OpenML-CC18 suite that contain up to 1 000 training data points, up to 100 purely numerical features without missing values, and up to 10 classes, we show that our method clearly outperforms boosted trees and performs on par with complex state-of-the-art AutoML systems with up to 230$\\times$ speedup. This increases to a 5 700$\\times$ speedup when using a GPU. We also validate these results on an additional 67 small numerical datasets from OpenML. We provide all our code, the trained TabPFN, an interactive browser demo and a Colab notebook at https://github.com/automl/TabPFN.",
+    "abstract_length": 1505,
+    "provisional_label": "direct",
+    "label_rationale": "TabPFN evaluation benchmarking tabular classification directly on OpenML-CC18 including Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2182722412",
+    "title": "KEEL Data-Mining Software Tool: Data Set Repository, Integration of Algorithms and Experimental Analysis Framework",
+    "authors": [
+      "Jes\u00fas Alcal\u00e1\u2010Fdez",
+      "Alberto Fern\u00e1ndez",
+      "Juli\u00e1n Luengo",
+      "J. Derrac",
+      "Salvador Garc\u00eda",
+      "Luciano S\u00e1nchez",
+      "Francisco Herrera"
+    ],
+    "year": 2011,
+    "doi": null,
+    "url": "https://sci2s.ugr.es/sites/default/files/files/TematicWebSites/pr/2010-JMVLSC-Alcala_Fdez-KEEL-dataset.pdf",
+    "abstract": "(Knowledge Extraction based onEvolutionary Learning) tool, an open source software that supports datamanagement and a designer of experiments. KEEL pays special attentionto the implementation of evolutionary learning and soft computing basedtechniques for Data Mining problems including regression, classi\ufb01cation,clustering, pattern mining and so on.The aim of this paper is to present three new aspects of KEEL: KEEL-dataset, a data set repository which includes the data set partitions in theKEELformatandshowssomeresultsofalgorithmsinthesedatasets; someguidelines for including new algorithms in KEEL, helping the researcherstomaketheirmethodseasilyaccessibletootherauthorsandtocomparetheresults of many approaches already included within the KEEL software;and a module of statistical procedures developed in order to provide to theresearcher a suitable tool to contrast the results obtained in any experimen-talstudy.Acaseofstudyisgiventoillustrateacompletecaseofapplicationwithin this experimental analysis framework.",
+    "abstract_length": 1022,
+    "provisional_label": "direct",
+    "label_rationale": "KEEL data repository paper cataloging and evaluating the ELENA Phoneme benchmark",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4304699798",
+    "title": "Is margin all you need? An extensive empirical study of active learning on tabular data",
+    "authors": [
+      "Dara Bahri",
+      "Heinrich Jiang",
+      "Tal Schuster",
+      "Afshin Rostamizadeh"
+    ],
+    "year": 2022,
+    "doi": "10.48550/arxiv.2210.03822",
+    "url": "https://doi.org/10.48550/arxiv.2210.03822",
+    "abstract": "Given a labeled training set and a collection of unlabeled data, the goal of active learning (AL) is to identify the best unlabeled points to label. In this comprehensive study, we analyze the performance of a variety of AL algorithms on deep neural networks trained on 69 real-world tabular classification datasets from the OpenML-CC18 benchmark. We consider different data regimes and the effect of self-supervised model pre-training. Surprisingly, we find that the classical margin sampling technique matches or outperforms all others, including current state-of-art, in a wide range of experimental settings. To researchers, we hope to encourage rigorous benchmarking against margin, and to practitioners facing tabular data labeling constraints that hyper-parameter-free margin may often be all they need.",
+    "abstract_length": 810,
+    "provisional_label": "direct",
+    "label_rationale": "Active learning empirical benchmark over OpenML-CC18 tabular datasets including Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2024046085",
+    "title": "Additive logistic regression: a statistical view of boosting (With discussion and a rejoinder by the authors)",
+    "authors": [
+      "Jerome H. Friedman",
+      "Trevor Hastie",
+      "Robert John Tibshirani"
+    ],
+    "year": 2000,
+    "doi": "10.1214/aos/1016218223",
+    "url": "https://doi.org/10.1214/aos/1016218223",
+    "abstract": "Boosting is one of the most important recent developments in classification methodology. Boosting works by sequentially applying a classification algorithm to reweighted versions of the training data and then taking a weighted majority vote of the sequence of classifiers thus produced. For many classification algorithms, this simple strategy results in dramatic improvements in performance. We show that this seemingly mysterious phenomenon can be understood in terms of well-known statistical principles, namely additive modeling and maximum likelihood. For the two-class problem, boosting can be viewed as an approximation to additive modeling on the logistic scale using maximum Bernoulli likelihood as a criterion. We develop more direct approximations and show that they exhibit nearly identical results to boosting. Direct multiclass generalizations based on multinomial likelihood are derived that exhibit performance comparable to other recently proposed multiclass generalizations of boosting in most situations, and far superior in some. We suggest a minor modification to boosting that can reduce computation, often by factors of 10 to 50. Finally, we apply these insights to produce an alternative formulation of boosting decision trees. This approach, based on best-first truncated tree induction, often leads to better performance, and can provide interpretable descriptions of the aggregate decision rule. It is also much faster computationally, making it more suitable to large-scale data mining applications.",
+    "abstract_length": 1527,
+    "provisional_label": "supporting",
+    "label_rationale": "Foundational paper on additive logistic regression, boosting, and non-linear decision functions",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2138550913",
+    "title": "Diagnosis of multiple cancer types by shrunken centroids of gene expression",
+    "authors": [
+      "Robert John Tibshirani",
+      "Trevor Hastie",
+      "Balasubramanian Narasimhan",
+      "Gilbert Chu"
+    ],
+    "year": 2002,
+    "doi": "10.1073/pnas.082099299",
+    "url": "https://doi.org/10.1073/pnas.082099299",
+    "abstract": "We have devised an approach to cancer class prediction from gene expression profiling, based on an enhancement of the simple nearest prototype (centroid) classifier. We shrink the prototypes and hence obtain a classifier that is often more accurate than competing methods. Our method of \"nearest shrunken centroids\" identifies subsets of genes that best characterize each class. The technique is general and can be used in many other classification problems. To demonstrate its effectiveness, we show that the method was highly efficient in finding genes for classifying small round blue cell tumors and leukemias.",
+    "abstract_length": 614,
+    "provisional_label": "supporting",
+    "label_rationale": "Foundational paper on nearest shrunken centroid classification baseline",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2171033594",
+    "title": "The Elements of Statistical Learning: Data Mining, Inference, and Prediction",
+    "authors": [
+      "Zigang Lu"
+    ],
+    "year": 2010,
+    "doi": "10.1111/j.1467-985x.2010.00646_6.x",
+    "url": "https://doi.org/10.1111/j.1467-985x.2010.00646_6.x",
+    "abstract": "This second edition of this very successful book is a welcome update which should benefit both the rapidly growing user community and researchers who want to keep track of active recent developments and some hot topics in the growing area of statistical learning and data mining. When the book first appeared in 2002, it was a shock to see many techniques inspired from the computer science literature being embraced side by side with modern multivariate regression techniques, many of which were developed either by the third author, either individually or in collaboration with others, or the first two authors together. It was probably due to the late Leo Breiman who brought V. Vapnik\u2019s work on the support vector machine to the attention of the statistical community, which is covered in Chapter 12 (\u2018Support vector machines and flexible discriminants\u2019) (see Vapnik (1999)), which led to the revival of a key statistical area with a new catchy name, and inspired much recent interest in sparse modelling, though his work is very close to the familiar smoothing spline formulation by Wahba and others (see Wahba (1990)). The influence of computer and information sciences is apparent throughout the book. For example, the 1993 National Institute of Standards and Technology database as a benchmark inspired development of many methods discussed in Chapter 11 and Chapter 13. Vapnik (1999), page 173, discussed the superior performance of the support vector machine on these benchmark data, building on earlier work using variants of neural network methods. Many algorithms that are covered in the book are taken directly from the computer science literature such as those in Chapter 10 (\u2018Boosting and additive trees\u2019) and many in Chapter 14 (\u2018Unsupervised learning\u2019). Of the four new chapters, Chapter 15 (\u2018Random forests\u2019) is based directly on Leo Breiman\u2019s application of the ideas of bagging and boosting (which are discussed earlier in Chapter 8 and Chapter 10) to improve the tree methodology (which is discussed in Chapter 9). Chapter 16 (\u2018Ensemble learning\u2019) covers more recent developments of applying boosting ideas to many other machine learning methods. Although choosing new topics to add to an already successful book is a difficult task, however, I feel that the choice of topics in Chapter 17 could have been done better, as it does not fit well with the rest of the book and does a poor service to the large area of graphical modelling. Instead, some mention of causality concepts such as Pearl (2009) may be more pertinent to the prediction flavour of the book. The last new chapter (Chapter 18, \u2018High-dimensional problems: P\u226bN\u2019) provides a welcome survey of some recent statistical thinking on selected topics on the theory of analysing high dimensional data. However, because this is an area of much current statistical research interest I think it left much more to be desired, which I shall explain later. Various other changes have been made throughout the book. However, the authors have chosen to leave most of the earlier chapters intact to preserve the familiarity for current readers. Indeed, Chapters 1\u20138 present a nice set of materials for a basic statistical introduction to regression modelling and model inference. The authors have clearly demonstrated their expertise and great insights in various places such as sections 3.4 (\u2018Shrinkage methods and Lasso\u2019), 3.5 (\u2018Partial least squares\u2019) and 3.8 (\u2018New developments on Lasso\u2019) and Chapter 7 (\u2018Model assessment and selection\u2019). Chapter 7 and Chapter 8 (\u2018Model inference and averaging\u2019) comprise an important part of the book on the statistical principles for data mining, though model validation is rarely based on within-data assessment alone. Although I think that the strength of the book is to provide several statistical themes as guiding principles for algorithmic developments in statistical learning, further theoretical study of why or when these techniques should work in practice on high dimensional data sets is still very much in demand. Ripley (1996) contains more theoretical discussions which should complement this book well, in addition to Vapnik\u2019s (1999) far-reaching discussions. Ye (1998) is an important reference which I am surprised is not cited in Chapter 7. Another example is the notion of the curse of dimensionality which is central to motivating many of the multivariate regression techniques that are discussed in the book, but which is poorly explained in pages 22\u201323 of the book. The recent book by Clarke et al. (2009) gives more attention to this issue. Because multivariate data often lie in a low dimensional manifold, as alluded to in section 13.3.3 (pages 471\u2013475), the hopeless situation of the curse of dimensionality as discussed in pages 22\u201323 of the book may not happen in many commonly encountered situations. Indeed, real problems are more promising, and I hope that statisticians realize that it may be more realistic to assume much more structure with multivariate data. An example is functional data, a framework in which the shape invariance considerations in section 13.1.3 should fit very well. When there is strong underlying dependence between covariates in a multivariate regression model so that the underlying probability measure for the covariates may not have a joint density function and may have a much lower (possibly fractal) intrinsic dimensionality than the number of covariates, Lu (1999) and Ferraty and Vieu (2000) demonstrate a much more auspicious statistical theory of high dimensional non-parametric regression. I am not a fan of big books and the second edition has become heavy on the hand with over 750 pages. I hope that the authors will seriously consider eliminating some repetitive material and trimming down a little in a future edition (such as removing most of Chapter 8 and Chapter 17). Despite my misgivings, I think that the new edition should continue to enjoy the success of its path breaking predecessor, as more people are attracted to learning about this important area in this information rich age.",
+    "abstract_length": 6075,
+    "provisional_label": "supporting",
+    "label_rationale": "Comprehensive treatise on statistical learning theory: SVM kernels, nearest centroid, and ensemble trees",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2804277752",
+    "title": "A Dataset for Speech Recognition to Support Arabic Phoneme Pronunciation",
+    "authors": [
+      "Moner N. M. Arafa",
+      "Reda Elbarougy",
+      "Ahmed A. Ewees",
+      "G. M. Behery"
+    ],
+    "year": 2018,
+    "doi": "10.5815/ijigsp.2018.04.04",
+    "url": "https://doi.org/10.5815/ijigsp.2018.04.04",
+    "abstract": "It is difficult for some children to pronounce some phonemes such as vowels.In order to improve their pronunciation, this can be done by a human being such as teacher or parents.However, it is difficult to discover the error in the pronunciation without talking with each student individually.With a large number of students in classes nowadays, it is difficult for teachers to communicate with students separately.Therefore, this study proposes an automatic speech recognition system which has the capacity to detect the incorrect phoneme pronunciation.This system can automatically support children to improve their pronunciation by directly asking children to pronounce a phoneme and the system can tell them if it is correct or not.In the future, the system can give them the correct pronunciation and let them practise until they get the correct pronunciation.In order to construct this system, an experiment was done to collect the speech database.In this experiment 89, elementary school children were asked to produce 28 Arabic phonemes 10 times.The collected database contains 890 utterances for each phoneme.For each utterance, fundamental frequency f0, the first 4 formants are extracted and 13 MFCC co-efficients were extracted for each frame of the speech signal.Then 7 statics were applied for each signal.These statics are (max, min, range, mean, mead, variance and standard divination) therefore for each utterance to have 91 features.The second step is to evaluate if the phoneme is correctly pronounced or not using human subjects.In addition, there are six classifiers applied to detect if the phoneme is correctly pronounced or not by using the extracted acoustic features.The experimental results reveal that the proposed method is effective for detecting the miss pronounced phoneme \u202b.)\"\u0623\"(\u202c",
+    "abstract_length": 1813,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Speech acoustic dataset for Arabic pronunciation, not ELENA 5-feature tabular Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4282929153",
+    "title": "Phonemes based detection of parkinson\u2019s disease for telehealth applications",
+    "authors": [
+      "Nemuel Daniel Pah",
+      "Mohammod Abdul Motin",
+      "Dinesh Kumar"
+    ],
+    "year": 2022,
+    "doi": "10.1038/s41598-022-13865-z",
+    "url": "https://doi.org/10.1038/s41598-022-13865-z",
+    "abstract": "Dysarthria is an early symptom of Parkinson's disease (PD) which has been proposed for detection and monitoring of the disease with potential for telehealth. However, with inherent differences between voices of different people, computerized analysis have not demonstrated high performance that is consistent for different datasets. The aim of this study was to improve the performance in detecting PD voices and test this with different datasets. This study has investigated the effectiveness of three groups of phoneme parameters, i.e. voice intensity variation, perturbation of glottal vibration, and apparent vocal tract length (VTL) for differentiating people with PD from healthy subjects using two public databases. The parameters were extracted from five sustained phonemes; /a/, /e/, /i/, /o/, and /u/, recorded from 50 PD patients and 50 healthy subjects of PC-GITA dataset. The features were statistically investigated, and then classified using Support Vector Machine (SVM). This was repeated on Viswanathan dataset with smartphone-based recordings of /a/, /o/, and /m/ of 24 PD and 22 age-matched healthy people. VTL parameters gave the highest difference between voices of people with PD and healthy subjects; classification accuracy with the five vowels of PC-GITA dataset was 84.3% while the accuracy for other features was between 54% and 69.2%. The accuracy for Viswanathan's dataset was 96.0%. This study has demonstrated that VTL obtained from the recording of phonemes using smartphone can accurately identify people with PD. The analysis was fully computerized and automated, and this has the potential for telehealth diagnosis for PD.",
+    "abstract_length": 1657,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Acoustic voice recording analysis for Parkinson disease telehealth, not ELENA tabular benchmark",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4307248014",
+    "title": "Machine learning for Arabic phonemes recognition using electrolarynx speech",
+    "authors": [
+      "Zinah Jaffar Mohammed Ameen",
+      "Abdulkareem Abdulrahman Kadhim"
+    ],
+    "year": 2022,
+    "doi": "10.11591/ijece.v13i1.pp400-412",
+    "url": "https://doi.org/10.11591/ijece.v13i1.pp400-412",
+    "abstract": "Automatic speech recognition system is one of the essential ways of interaction with machines. Interests in speech based intelligent systems have grown in the past few decades. Therefore, there is a need to develop more efficient methods for human speech recognition to ensure the reliability of communication between individuals and machines. This paper is concerned with Arabic phoneme recognition of electrolarynx device. Electrolarynx is a device used by cancer patients having vocal laryngeal cords removed. Speech recognition here is considered to find the preferred machine learning model that can classify phonemes produced by electrolarynx device. The phonemes recognition employs different machine learning schemes, including convolutional neural network, recurrent neural network, artificial neural network (ANN), random forest, extreme gradient boosting (XGBoost), and long short-term memory. Modern standard Arabic is utilized for testing and training phases of the recognition system. The dataset covers both an ordinary speech and electrolarynx device speech recorded by the same person. Mel frequency cepstral coefficients are considered as speech features. The results show that the ANN machine learning method outperformed other methods with an accuracy rate of 75%, a precision value of 77%, and a phoneme error rate (PER) of 21.85%.",
+    "abstract_length": 1352,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Electrolarynx speech audio recognition, not ELENA tabular benchmark",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4285181910",
+    "title": "Zero-shot Learning for Grapheme to Phoneme Conversion with Language Ensemble",
+    "authors": [
+      "Xinjian Li",
+      "Florian Metze",
+      "David R. Mortensen",
+      "Shinji Watanabe",
+      "Alan W. Black"
+    ],
+    "year": 2022,
+    "doi": "10.18653/v1/2022.findings-acl.166",
+    "url": "https://doi.org/10.18653/v1/2022.findings-acl.166",
+    "abstract": "Grapheme-to-Phoneme (G2P) has many applications in NLP and speech fields.Most existing work focuses heavily on languages with abundant training datasets, which limits the scope of target languages to less than 100 languages.This work attempts to apply zero-shot learning to approximate G2P models for all lowresource and endangered languages in Glottolog (about 8k languages).For any unseen target language, we first build the phylogenetic tree (i.e.language family tree) to identify top-k nearest languages for which we have training sets.Then we run models of those languages to obtain a hypothesis set, which we combine into a confusion network to propose a most likely hypothesis as an approximation to the target language.We test our approach on over 600 unseen languages and demonstrate it significantly outperforms baselines.1",
+    "abstract_length": 833,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Grapheme-to-phoneme conversion in natural language processing, not ELENA tabular benchmark",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4386935420",
+    "title": "Performance Comparison between SVM and LS-SVM for Rice Leaf Disease detection",
+    "authors": [
+      "Snehaprava Acharya",
+      "Tejaswini Kar",
+      "Umesh Chandra Samal",
+      "Prasant Kumar Patra"
+    ],
+    "year": 2023,
+    "doi": "10.4108/eetsis.3940",
+    "url": "https://doi.org/10.4108/eetsis.3940",
+    "abstract": "INTRODUCTION: Automatic detection of rice plant diseases at early stage from its images is quite beneficial over traditional verification methods. OBJECTIVES: Recent years machine learning (ML) approaches are more efficient in disease classification task. In current generation the statistical machine learning algorithm which shows state-of-arts performance is Support Vector Machine (SVM) and variants of SVM. METHODS: SVM has an excellent learning performance for linear and non-linear data samples. It works for Quadratic Programming Problems (QPP) due to which it has the drawback of computational complexity. However QPP can be solved linearly with the help of Least Square SVM(LS-SVM) approach. In LS-SVM the epsilon tube and slack variables of SVM are replaced with error variables. The distance is calculated by error square value. RESULTS: In this research performance comparison is made between SVM and LS-SVM for rice leaf diseases such as Bacterial Leaf Blight (BLB), Brown spot(BS), Leaf smut(LS) and Leaf Blast using two datasets (DS1 and DS2).Accuracy of LS-SVM is found to be 91.3% and 98.87% for DS1 and DS2 respectively whereas accuracy of SVM is 83.3% and 98.75% for DS1 and DS2 respectively. CONCLUSION: Performance of LS-SVM outperformed than SVM in terms of accuracy.",
+    "abstract_length": 1290,
+    "provisional_label": "irrelevant",
+    "label_rationale": "SVM and LS-SVM on rice leaf disease image features, irrelevant to Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W3003667836",
+    "title": "Digital Twin: Values, Challenges and Enablers From a Modeling Perspective",
+    "authors": [
+      "Adil Rasheed",
+      "Omer San",
+      "Trond Kvamsdal"
+    ],
+    "year": 2020,
+    "doi": "10.1109/access.2020.2970143",
+    "url": "https://doi.org/10.1109/access.2020.2970143",
+    "abstract": "Digital twin can be defined as a virtual representation of a physical asset enabled through data and simulators for real-time prediction, optimization, monitoring, controlling, and improved decision making. Recent advances in computational pipelines, multiphysics solvers, artificial intelligence, big data cybernetics, data processing and management tools bring the promise of digital twins and their impact on society closer to reality. Digital twinning is now an important and emerging trend in many applications. Also referred to as a computational megamodel, device shadow, mirrored system, avatar or a synchronized virtual prototype, there can be no doubt that a digital twin plays a transformative role not only in how we design and operate cyber-physical intelligent systems, but also in how we advance the modularity of multi-disciplinary systems to tackle fundamental barriers not addressed by the current, evolutionary modeling practices. In this work, we review the recent status of methodologies and techniques related to the construction of digital twins mostly from a modeling perspective. Our aim is to provide a detailed coverage of the current challenges and enabling technologies along with recommendations and reflections for various stakeholders.",
+    "abstract_length": 1267,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Digital twin engineering modeling, irrelevant to Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4224110505",
+    "title": "Exploring Patterns of Transportation-Related CO2 Emissions Using Machine Learning Methods",
+    "authors": [
+      "Xiaodong Li",
+      "Ai Sheng Ren",
+      "Qi Li"
+    ],
+    "year": 2022,
+    "doi": "10.3390/su14084588",
+    "url": "https://doi.org/10.3390/su14084588",
+    "abstract": "While the transportation sector is one of largest economic growth drivers for many countries, the adverse impacts of transportation on air quality are also well-noted, especially in developing countries. Carbon dioxide (CO2) emissions are one of the direct results of a transportation sector powered by burning fossil-based fuels. Detailed knowledge of CO2 emissions produced by the transportation sectors in various countries is essential for these countries to revise their future energy investments and policies. In this framework, three machine learning algorithms, ordinary least squares regression (OLS), support vector machine (SVM), and gradient boosting regression (GBR), are used to forecast transportation-based CO2 emissions. Both socioeconomic factors and transportation factors are also included as features in the study. We study the top 30 CO2 emissions-producing countries, including the Tier 1 group (the top five countries, accounting for 61% of global CO2 emissions production) and the Tier 2 group (the next 25 countries, accounting for 35% of total CO2 emissions production). We evaluate our model using four-fold cross-validation and report four frequently used statistical metrics (R2, MAE, rRMSE, and MAPE). Of the three machine learning algorithms, the GBR model with features combining socioeconomic and transportation factors (GBR_ALL) has the best performance, with an R2 value of 0.9943, rRMSE of 0.1165, and MAPE of 0.1408. We also find that both transportation features and socioeconomic features are important for transportation-based CO2 emission prediction. Transportation features are more important in modeling for 30 countries, while socioeconomic features (especially GDP and population) are more important when modeling for Tier 1 and Tier 2 countries.",
+    "abstract_length": 1792,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Transportation CO2 emission pattern forecasting, irrelevant to Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4415208316",
+    "title": "Twined ensemble framework for network security: integrating Random Forest, AdaBoost, and Gradient Boosting for enhanced intrusion detection",
+    "authors": [
+      "C. Kishor Kumar Reddy",
+      "Pulakurthi Anaghaa Reddy",
+      "Pulakurthi Satyanarayana Reddy",
+      "Mohammed Shuaib",
+      "Shadab Alam",
+      "Sadaf Ahmad",
+      "A. Rajaram"
+    ],
+    "year": 2025,
+    "doi": "10.1007/s43926-025-00199-1",
+    "url": "https://doi.org/10.1007/s43926-025-00199-1",
+    "abstract": "An Intrusion Detection System (IDS) is crucial for safeguarding networks against cyber threats. This research presents a novel Twined Ensemble model, specifically designed to enhance intrusion detection performance using the NSL-KDD dataset. The proposed approach leverages a combination of two algorithms from AdaBoost, Gradient Boosting, or Random Forest for each attack category based on their individual performance. These selected classifiers are then combined using a Soft Voting Ensemble technique, which aggregates their probabilistic outputs to yield more accurate and robust predictions. To address the inherent class imbalance in the NSL-KDD dataset, particularly for underrepresented attacks like U2R and R2L, the Synthetic Minority Oversampling Technique (SMOTE) is employed to generate synthetic examples, thereby improving model generalization for rare classes. The Twined Ensemble model is evaluated using metrics such as Accuracy, Precision, Recall, F1-Score, and Cohen\u2019s Kappa. The model achieves 99.68% accuracy for DoS, R2L, and Probe attacks, and 99.83% for U2R attacks, accompanied by a Cohen\u2019s Kappa score of 1.0, indicating near-perfect classification. This architecture effectively integrates adaptive ensemble learning with class balancing strategies, offering a powerful and reliable solution for modern network intrusion detection. Beyond classification accuracy, this study also evaluates the computational performance of each classifier in terms of training time, prediction latency, and memory consumption. Gradient Boosting, while more accurate, exhibits higher training overhead (428.57 s), whereas AdaBoost and Random Forest maintain significantly faster training times (23.05 s and 24.93 s respectively) with minimal memory usage (< 0.04 MB). These findings demonstrate potential scope for the model\u2019s feasibility for real-time IDS deployment in resource-constrained environments.",
+    "abstract_length": 1915,
+    "provisional_label": "irrelevant",
+    "label_rationale": "Network security intrusion detection using Random Forest and AdaBoost, irrelevant to Phoneme",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  }
+]

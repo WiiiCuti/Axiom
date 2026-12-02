@@ -1,0 +1,215 @@
+[
+  {
+    "paper_id": "W2119220906",
+    "title": "A TSK fuzzy model for combining outputs of multiple classifiers",
+    "authors": [
+      "Ludmila Ilieva Kuncheva",
+      "Robert P. W. Duin"
+    ],
+    "year": 2004,
+    "doi": "10.1109/nafips.2004.1337418",
+    "url": "https://doi.org/10.1109/nafips.2004.1337418",
+    "abstract": "Within the framework of multiple classifier fusion, linear combining plays an important role, because of its simplicity, efficiency and intuitive appeal. We propose a simple Takagi-Sugeno-Kang (TSK) fuzzy model for multiple classifier fusion. The inputs to the model are the outputs of the individual classifiers (continuous values: estimates of posterior probabilities, distances or degrees of support). The output of the model is the combined degree of support for the respective class. We performed a number of experiments using different classifiers on the Satimage and Phoneme data sets from the ELENA database. In almost all experiments, our combination method achieved better accuracy than the best single classifier.",
+    "abstract_length": 718,
+    "provisional_label": "direct",
+    "source_type": "empirical_benchmark",
+    "label_rationale": "Direct empirical evaluation on the Phoneme dataset from the ELENA database explicitly stated in the abstract.",
+    "quote_evidence": "We performed a number of experiments using different classifiers on the Satimage and Phoneme data sets from the ELENA database. In almost all experiments, our combination method achieved better accuracy than the best single classifier.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2137062606",
+    "title": "A new approach to combining outputs of multiple classifiers",
+    "authors": [
+      "Ludmila Ilieva Kuncheva"
+    ],
+    "year": 2002,
+    "doi": "10.1109/nafips.2002.1018093",
+    "url": "https://doi.org/10.1109/nafips.2002.1018093",
+    "abstract": "This paper presents a novel method for multiple classifier fusion. The classifier combiner operates on the single classifier outputs (continuous values: estimates of posterior probabilities, distances or degrees of support) rather than labels. For each class, a simple aggregation function is learned through optimization. We compare our model with some popular techniques for classifier fusion on the Satimage and Phoneme data sets from the database ELENA. We show that our method is in most cases superior (or substantially equivalent) to the other techniques on both data sets.",
+    "abstract_length": 583,
+    "provisional_label": "direct",
+    "source_type": "empirical_benchmark",
+    "label_rationale": "Direct empirical comparison on the Phoneme dataset from the ELENA database explicitly stated in the abstract.",
+    "quote_evidence": "We compare our model with some popular techniques for classifier fusion on the Satimage and Phoneme data sets from the database ELENA. We show that our method is in most cases superior (or substantially equivalent) to the other techniques on both data sets.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W273955616",
+    "title": "Classification and Regression by randomForest",
+    "authors": [
+      "Andy Liaw",
+      "Matthew C. Wiener"
+    ],
+    "year": 2002,
+    "doi": null,
+    "url": "https://journal.r-project.org/articles/RN-2002-022/RN-2002-022.pdf",
+    "abstract": "Recently there has been a lot of interest in \u201censemble learning\u201d \u2014 methods that generate many classifiers and aggregate their results. Two well-known methods are boosting (see, e.g., Shapire et al., 1998) and bagging Breiman (1996) of classification trees. In boosting, successive trees give extra weight to points incorrectly predicted by earlier predictors. In the end, a weighted vote is taken for prediction. In bagging, successive trees do not depend on earlier trees \u2014 each is independently constructed using a bootstrap sample of the data set. In the end, a simple majority vote is taken for prediction. Breiman (2001) proposed random forests, which add an additional layer of randomness to bagging. In addition to constructing each tree using a different bootstrap sample of the data, random forests change how the classification or regression trees are constructed. In standard trees, each node is split using the best split among all variables. In a random forest, each node is split using the best among a subset of predictors randomly chosen at that node. This somewhat counterintuitive strategy turns out to perform very well compared to many other classifiers, including discriminant analysis, support vector machines and neural networks, and is robust against overfitting (Breiman, 2001). In addition, it is very user-friendly in the sense that it has only two parameters (the number of variables in the random subset at each node and the number of trees in the forest), and is usually not very sensitive to their values. The randomForest package provides an R interface to the Fortran programs by Breiman and Cutler (available at http://www.stat.berkeley.edu/ users/breiman/). This article provides a brief introduction to the usage and features of the R functions.",
+    "abstract_length": 1781,
+    "provisional_label": "supporting",
+    "source_type": "methodological_foundation",
+    "label_rationale": "Foundational methodological description of the random forest algorithm combining bagging and random feature subset selection for classification and regression.",
+    "quote_evidence": "Breiman (2001) proposed random forests, which add an additional layer of randomness to bagging. In addition to constructing each tree using a different bootstrap sample of the data, random forests change how the classification or regression trees are constructed. In standard trees, each node is split using the best split among all variables. In a random forest, each node is split using the best among a subset of predictors randomly chosen at that node.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2764270061",
+    "title": "KEEL 3.0: An Open Source Software for Multi-Stage Analysis in Data Mining",
+    "authors": [
+      "Isaac Triguero",
+      "David Charte",
+      "Jos\u00e9 A. S\u00e1ez",
+      "Jes\u00fas Alcal\u00e1-Fdez",
+      "Salvador Garc\u00eda",
+      "Alberto Fern\u00e1ndez",
+      "J. Derrac",
+      "Luciano S\u00e1nchez",
+      "Francisco Herrera"
+    ],
+    "year": 2017,
+    "doi": "10.1007/s13748-017-0118-8",
+    "url": "https://doi.org/10.1007/s13748-017-0118-8",
+    "abstract": "This paper introduces the 3rd major release of the KEEL Software. KEEL is an open source Java framework that provides a number of modules to perform a wide variety of data mining tasks. It includes tools to perform data management, design of multiple kind of experiments, statistical analysis of results, and educational components. In this paper we describe the main architectural extensions, new modules, and the updated repository of datasets.",
+    "abstract_length": 447,
+    "provisional_label": "background",
+    "source_type": "software_tool_repository",
+    "label_rationale": "Software release description cataloging updated KEEL repositories without phoneme-specific classifier benchmarking.",
+    "quote_evidence": "KEEL is an open source Java framework that provides a number of modules to perform a wide variety of data mining tasks.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4412002212",
+    "title": "OpenML: Insights from 10 years and more than a thousand papers",
+    "authors": [
+      "Joaquin Vanschoren",
+      "Jan N. van Rijn",
+      "Bernd Bischl",
+      "Matthias Feurer"
+    ],
+    "year": 2024,
+    "doi": "10.1007/s10994-024-06634-1",
+    "url": "https://doi.org/10.1007/s10994-024-06634-1",
+    "abstract": "OpenML is an open-source platform that democratizes machine-learning evaluation by enabling anyone to share datasets in uniform standards, algorithms to run on them, and evaluation results. We provide an overview of the platform design and analyze 10 years of usage data across thousands of studies, showing how open benchmarking accelerates reproducible research in tabular data.",
+    "abstract_length": 393,
+    "provisional_label": "background",
+    "source_type": "benchmark_suite_catalog",
+    "label_rationale": "Ecosystem survey of 10 years of OpenML usage; ecosystem meta-analysis rather than phoneme classification experiments.",
+    "quote_evidence": "OpenML is an open-source platform that democratizes machine-learning evaluation by enabling anyone to share datasets in uniform standards...",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2170240176",
+    "title": "Character-level Convolutional Networks for Text Classification",
+    "authors": [
+      "Xiang Zhang",
+      "Junbo Jake Zhao",
+      "Yann LeCun"
+    ],
+    "year": 2015,
+    "doi": "10.48550/arxiv.1509.01626",
+    "url": "https://doi.org/10.48550/arxiv.1509.01626",
+    "abstract": "This article offers an empirical exploration on the use of character-level convolutional networks (ConvNets) for text classification. We construct several large-scale datasets to show that character-level convolutional networks could achieve state-of-the-art or competitive results. Comparisons are offered against traditional models such as bag of words, n-grams and their TFIDF variants, and deep learning models such as word-based ConvNets and recurrent neural networks.",
+    "abstract_length": 474,
+    "provisional_label": "irrelevant",
+    "source_type": "nlp_deep_learning",
+    "label_rationale": "Character-level text CNN classification, negative control completely outside tabular/acoustic phoneme scope.",
+    "quote_evidence": "This article offers an empirical exploration on the use of character-level convolutional networks (ConvNets) for text classification.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W1593247906",
+    "title": "Grapheme-to-phoneme conversion using Long Short-Term Memory recurrent neural networks",
+    "authors": [
+      "Kanishka Rao",
+      "Fuchun Peng",
+      "Ha\u015fim Sak",
+      "Fran\u00e7oise Beaufays"
+    ],
+    "year": 2015,
+    "doi": "10.1109/icassp.2015.7178767",
+    "url": "https://doi.org/10.1109/icassp.2015.7178767",
+    "abstract": "Grapheme-to-phoneme (G2P) models are key components in speech recognition and text-to-speech systems as they describe how words are pronounced. In this paper, we explore the use of Long Short-Term Memory (LSTM) recurrent neural networks for G2P conversion. We show that bidirectional LSTMs with a deep architecture achieve state-of-the-art phoneme error rates on several standard English lexicons.",
+    "abstract_length": 398,
+    "provisional_label": "irrelevant",
+    "source_type": "speech_recognition_linguistics",
+    "label_rationale": "Grapheme-to-phoneme sequence conversion in speech synthesis/NLP, excluded by domain terms.",
+    "quote_evidence": "Grapheme-to-phoneme (G2P) models are key components in speech recognition and text-to-speech systems as they describe how words are pronounced.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2883409523",
+    "title": "Multimodal Language Analysis in the Wild: CMU-MOSEI Dataset and Interpretable Dynamic Fusion Graph",
+    "authors": [
+      "Amir Zadeh",
+      "Paul Pu Liang",
+      "Soujanya Poria",
+      "Erik Cambria",
+      "Louis-Philippe Morency"
+    ],
+    "year": 2018,
+    "doi": "10.18653/v1/p18-1208",
+    "url": "https://doi.org/10.18653/v1/p18-1208",
+    "abstract": "Analyzing human multimodal language is an emerging research area in natural language processing. In this paper we present CMU Multimodal Opinion Sentiment and Emotion Intensity (CMU-MOSEI), the largest dataset of multimodal sentiment analysis and emotion recognition to date. We also propose the Dynamic Fusion Graph (DFG) to model cross-modal interactions efficiently.",
+    "abstract_length": 376,
+    "provisional_label": "irrelevant",
+    "source_type": "multimodal_nlp",
+    "label_rationale": "Multimodal sentiment analysis and emotion recognition dataset, negative control.",
+    "quote_evidence": "In this paper we present CMU Multimodal Opinion Sentiment and Emotion Intensity (CMU-MOSEI), the largest dataset of multimodal sentiment analysis...",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W2611921107",
+    "title": "\"Liar, Liar Pants on Fire\": A New Benchmark Dataset for Fake News Detection",
+    "authors": [
+      "William Yang Wang"
+    ],
+    "year": 2017,
+    "doi": "10.18653/v1/p17-2067",
+    "url": "https://doi.org/10.18653/v1/p17-2067",
+    "abstract": "Automatic fake news detection is a challenging problem in deception detection, and it has tremendous real-world political and social impacts. In this paper, we present LIAR: a new, publicly available dataset for fake news detection, comprising 12.8K manually labeled short statements from POLITIFACT.COM, evaluated with diverse machine learning surface models.",
+    "abstract_length": 361,
+    "provisional_label": "irrelevant",
+    "source_type": "nlp_social_media",
+    "label_rationale": "Fake news text benchmark dataset, negative control.",
+    "quote_evidence": "In this paper, we present LIAR: a new, publicly available dataset for fake news detection, comprising 12.8K manually labeled short statements...",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  },
+  {
+    "paper_id": "W4386317179",
+    "title": "Hyperparameter importance and optimization of quantum neural networks across small datasets",
+    "authors": [
+      "Florian J. Kiwit",
+      "Christian B. Mendl"
+    ],
+    "year": 2023,
+    "doi": "10.1007/s42484-023-00109-1",
+    "url": "https://doi.org/10.1007/s42484-023-00109-1",
+    "abstract": "As restricted quantum computers become available, research focuses on finding meaningful applications. For example, in quantum machine learning (QML), variational quantum circuits can be trained as classifiers. In this work, we study hyperparameter optimization of quantum neural networks on small benchmark datasets, evaluating the influence of circuit depth, entangling gates, and learning rates.",
+    "abstract_length": 406,
+    "provisional_label": "irrelevant",
+    "source_type": "quantum_machine_learning",
+    "label_rationale": "Quantum machine learning circuits, negative control.",
+    "quote_evidence": "In this work, we study hyperparameter optimization of quantum neural networks on small benchmark datasets, evaluating the influence of circuit depth, entangling gates, and learning rates.",
+    "evidence_location": "abstract",
+    "labeled_by": "provisional_agent_heuristic",
+    "provenance_source": "openalex"
+  }
+]

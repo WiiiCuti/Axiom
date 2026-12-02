@@ -1,0 +1,196 @@
+{
+  "schema_version": "scientific_graph_v2_gold_v1",
+  "cases": [
+    {
+      "case_id": "related_work_is_not_author_use",
+      "chunk_id": "gold_related_work",
+      "text": "Prior work uses BERT and RoBERTa.",
+      "expected": {
+        "assertions": [],
+        "forbidden_positive_assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "BERT", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "RoBERTa", "assertion_scope": "author_study", "relation_role": "proposed_method"}
+        ],
+        "combinations": []
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "bert", "entity_type": "MODEL", "surface_form": "BERT", "canonical_name_suggestion": "BERT"},
+          {"mention_id": "roberta", "entity_type": "MODEL", "surface_form": "RoBERTa", "canonical_name_suggestion": "RoBERTa"}
+        ],
+        "experiment_groups": [],
+        "relations": []
+      }
+    },
+    {
+      "case_id": "negated_dataset_is_not_evaluation",
+      "chunk_id": "gold_negated",
+      "text": "We do not use Dataset C.",
+      "expected": {
+        "assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "Dataset C", "assertion_scope": "negated", "relation_role": "test"}
+        ],
+        "combinations": []
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "dataset_c", "entity_type": "DATASET", "surface_form": "Dataset C", "canonical_name_suggestion": "Dataset C"}
+        ],
+        "experiment_groups": [],
+        "relations": [
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "dataset_c", "assertion_scope": "negated", "relation_role": "test", "chunk_id": "gold_negated", "quote": "We do not use Dataset C.", "confidence": 0.99}
+        ]
+      }
+    },
+    {
+      "case_id": "proposed_method_and_baseline_share_one_experiment",
+      "chunk_id": "gold_baseline",
+      "text": "We evaluate Model A and baseline Model B on Dataset D for Task T.",
+      "expected": {
+        "assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "Model A", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "Model B", "assertion_scope": "baseline_evaluation", "relation_role": "comparator"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "Dataset D", "assertion_scope": "author_study", "relation_role": "test"},
+          {"source": "CURRENT_PAPER", "relation_type": "ADDRESSES", "target_type": "TASK", "target": "Task T", "assertion_scope": "author_study", "relation_role": "task_definition"}
+        ],
+        "combinations": [["model a", "dataset d", "task t"], ["model b", "dataset d", "task t"]]
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "a", "entity_type": "MODEL", "surface_form": "Model A", "canonical_name_suggestion": "Model A"},
+          {"mention_id": "b", "entity_type": "MODEL", "surface_form": "Model B", "canonical_name_suggestion": "Model B"},
+          {"mention_id": "d", "entity_type": "DATASET", "surface_form": "Dataset D", "canonical_name_suggestion": "Dataset D"},
+          {"mention_id": "t", "entity_type": "TASK", "surface_form": "Task T", "canonical_name_suggestion": "Task T"}
+        ],
+        "experiment_groups": [{"experiment_local_id": "main", "label": "main", "task_mention_id": "t", "confidence": 0.99}],
+        "relations": [
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "a", "assertion_scope": "author_study", "relation_role": "proposed_method", "experiment_local_id": "main", "chunk_id": "gold_baseline", "quote": "We evaluate Model A", "confidence": 0.99},
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "b", "assertion_scope": "baseline_evaluation", "relation_role": "comparator", "experiment_local_id": "main", "chunk_id": "gold_baseline", "quote": "baseline Model B", "confidence": 0.99},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "main", "chunk_id": "gold_baseline", "quote": "on Dataset D", "confidence": 0.99},
+          {"relation_type": "ADDRESSES", "source_ref": "CURRENT_PAPER", "target_mention_id": "t", "assertion_scope": "author_study", "relation_role": "task_definition", "experiment_local_id": "main", "chunk_id": "gold_baseline", "quote": "for Task T.", "confidence": 0.99}
+        ]
+      }
+    },
+    {
+      "case_id": "two_experiments_do_not_cross_product",
+      "chunk_id": "gold_two_experiments",
+      "text": "Experiment one evaluates M1 on D1 for T. Experiment two evaluates M2 on D2 for T.",
+      "expected": {
+        "assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "M1", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D1", "assertion_scope": "author_study", "relation_role": "test"},
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "M2", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D2", "assertion_scope": "author_study", "relation_role": "test"}
+        ],
+        "combinations": [["m1", "d1", "t"], ["m2", "d2", "t"]]
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "m1", "entity_type": "MODEL", "surface_form": "M1", "canonical_name_suggestion": "M1"},
+          {"mention_id": "d1", "entity_type": "DATASET", "surface_form": "D1", "canonical_name_suggestion": "D1"},
+          {"mention_id": "m2", "entity_type": "MODEL", "surface_form": "M2", "canonical_name_suggestion": "M2"},
+          {"mention_id": "d2", "entity_type": "DATASET", "surface_form": "D2", "canonical_name_suggestion": "D2"},
+          {"mention_id": "t", "entity_type": "TASK", "surface_form": "T", "canonical_name_suggestion": "T"}
+        ],
+        "experiment_groups": [
+          {"experiment_local_id": "e1", "label": "experiment one", "task_mention_id": "t", "confidence": 0.99},
+          {"experiment_local_id": "e2", "label": "experiment two", "task_mention_id": "t", "confidence": 0.99}
+        ],
+        "relations": [
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "m1", "assertion_scope": "author_study", "relation_role": "proposed_method", "experiment_local_id": "e1", "chunk_id": "gold_two_experiments", "quote": "Experiment one evaluates M1", "confidence": 0.99},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d1", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e1", "chunk_id": "gold_two_experiments", "quote": "on D1", "confidence": 0.99},
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "m2", "assertion_scope": "author_study", "relation_role": "proposed_method", "experiment_local_id": "e2", "chunk_id": "gold_two_experiments", "quote": "Experiment two evaluates M2", "confidence": 0.99},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d2", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e2", "chunk_id": "gold_two_experiments", "quote": "on D2", "confidence": 0.99}
+        ]
+      }
+    },
+    {
+      "case_id": "multiple_datasets_in_one_experiment",
+      "chunk_id": "gold_multiple_datasets",
+      "text": "We evaluate M3 on D3 and D4 for T.",
+      "expected": {
+        "assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "M3", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D3", "assertion_scope": "author_study", "relation_role": "test"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D4", "assertion_scope": "author_study", "relation_role": "test"}
+        ],
+        "combinations": [["m3", "d3", "t"], ["m3", "d4", "t"]]
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "m3", "entity_type": "MODEL", "surface_form": "M3", "canonical_name_suggestion": "M3"},
+          {"mention_id": "d3", "entity_type": "DATASET", "surface_form": "D3", "canonical_name_suggestion": "D3"},
+          {"mention_id": "d4", "entity_type": "DATASET", "surface_form": "D4", "canonical_name_suggestion": "D4"},
+          {"mention_id": "t", "entity_type": "TASK", "surface_form": "T", "canonical_name_suggestion": "T"}
+        ],
+        "experiment_groups": [{"experiment_local_id": "e", "task_mention_id": "t", "confidence": 0.99}],
+        "relations": [
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "m3", "assertion_scope": "author_study", "relation_role": "proposed_method", "experiment_local_id": "e", "chunk_id": "gold_multiple_datasets", "quote": "We evaluate M3", "confidence": 0.99},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d3", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e", "chunk_id": "gold_multiple_datasets", "quote": "on D3", "confidence": 0.99},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d4", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e", "chunk_id": "gold_multiple_datasets", "quote": "D4", "confidence": 0.99}
+        ]
+      }
+    },
+    {
+      "case_id": "coreference_within_local_window",
+      "chunk_id": "gold_coreference",
+      "text": "Method C is our method. It is evaluated on D5 for T.",
+      "expected": {
+        "assertions": [
+          {"source": "METHOD:method c", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D5", "assertion_scope": "author_study", "relation_role": "test"}
+        ],
+        "combinations": []
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "method", "entity_type": "METHOD", "surface_form": "Method C", "canonical_name_suggestion": "Method C"},
+          {"mention_id": "d5", "entity_type": "DATASET", "surface_form": "D5", "canonical_name_suggestion": "D5"},
+          {"mention_id": "t", "entity_type": "TASK", "surface_form": "T", "canonical_name_suggestion": "T"}
+        ],
+        "experiment_groups": [{"experiment_local_id": "e", "task_mention_id": "t", "confidence": 0.95}],
+        "relations": [
+          {"relation_type": "EVALUATES_ON", "source_ref": "method", "target_mention_id": "d5", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e", "chunk_id": "gold_coreference", "quote": "It is evaluated on D5", "confidence": 0.95}
+        ]
+      }
+    },
+    {
+      "case_id": "abstract_only_needs_explicit_grouped_evidence",
+      "chunk_id": "gold_abstract",
+      "text": "Our model M4 is evaluated on D6 for T.",
+      "expected": {
+        "assertions": [
+          {"source": "CURRENT_PAPER", "relation_type": "USES", "target_type": "MODEL", "target": "M4", "assertion_scope": "author_study", "relation_role": "proposed_method"},
+          {"source": "CURRENT_PAPER", "relation_type": "EVALUATES_ON", "target_type": "DATASET", "target": "D6", "assertion_scope": "author_study", "relation_role": "test"}
+        ],
+        "combinations": [["m4", "d6", "t"]]
+      },
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "m4", "entity_type": "MODEL", "surface_form": "M4", "canonical_name_suggestion": "M4"},
+          {"mention_id": "d6", "entity_type": "DATASET", "surface_form": "D6", "canonical_name_suggestion": "D6"},
+          {"mention_id": "t", "entity_type": "TASK", "surface_form": "T", "canonical_name_suggestion": "T"}
+        ],
+        "experiment_groups": [{"experiment_local_id": "e", "task_mention_id": "t", "confidence": 0.95}],
+        "relations": [
+          {"relation_type": "USES", "source_ref": "CURRENT_PAPER", "target_mention_id": "m4", "assertion_scope": "author_study", "relation_role": "proposed_method", "experiment_local_id": "e", "chunk_id": "gold_abstract", "quote": "Our model M4", "confidence": 0.95},
+          {"relation_type": "EVALUATES_ON", "source_ref": "CURRENT_PAPER", "target_mention_id": "d6", "assertion_scope": "author_study", "relation_role": "test", "dataset_role": "test", "experiment_local_id": "e", "chunk_id": "gold_abstract", "quote": "is evaluated on D6", "confidence": 0.95}
+        ]
+      }
+    },
+    {
+      "case_id": "retracted_source_is_not_extracted_for_discovery",
+      "chunk_id": "gold_retracted",
+      "text": "This retracted paper evaluates M5 on D7.",
+      "source_status": "retracted",
+      "expected": {"assertions": [], "combinations": []},
+      "captured_prediction": {
+        "mentions": [
+          {"mention_id": "m5", "entity_type": "MODEL", "surface_form": "M5", "canonical_name_suggestion": "M5"},
+          {"mention_id": "d7", "entity_type": "DATASET", "surface_form": "D7", "canonical_name_suggestion": "D7"}
+        ],
+        "experiment_groups": [],
+        "relations": []
+      }
+    }
+  ]
+}
