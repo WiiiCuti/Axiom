@@ -1,8 +1,9 @@
 [project]
 name = "axiom"
 version = "0.1.0"
-description = "Add your description here"
+description = "Open-source autonomous scientific research, provenance-backed GraphRAG, and reproducible ML experimentation engine"
 readme = "README.md"
+license = { text = "MIT" }
 requires-python = ">=3.12"
 dependencies = [
     "numpy>=2.0",
